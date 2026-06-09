@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head >
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>YouTube Sentiment Analysis</title>
+</head>
+<body>
+    <h2>YouTube Comment Sentiment Analyzer</h2>
+
+    <form method="POST">
+        <input type="text" name="video_url" placeholder="Paste YouTube video link" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <hr>
+
+    {% for r in results %}
+        <p>
+            <b>Comment:</b> {{ r.comment }} <br>
+            <b>Sentiment:</b> {{ r.sentiment }}
+        </p>
+        <hr>
+    {% endfor %}
+</body>
+</html>
